@@ -1,0 +1,9 @@
+{
+  "name": "locklane-view-qa",
+  "private": true,
+  "type": "module",
+  "description": "Optional DOM, drawing and release-film checks for Locklane",
+  "scripts": {"test": "node --test viewer.test.mjs"},
+  "devDependencies": {"@napi-rs/canvas": "1.2.1", "jsdom": "27.4.0"},
+  "engines": {"node": ">=22.12"}
+}

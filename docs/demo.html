@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Locklane · A recorded PostgreSQL lock queue on Virtax</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(14px,3vw,44px);max-width:1240px;background:#f6f5ee;color:#112f2b;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:#115d48;font-weight:580;text-underline-offset:4px}
+header,nav{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+b{letter-spacing:-1px;font-size:26px}
+small{font:14px ui-monospace,monospace;color:#526b61}
+video{width:100%;height:auto;max-height:75vh;display:block;background:#0c2c29;border-radius:16px;box-shadow:0 8px 30px #0a282112}
+h1{font-size:clamp(25px,3.6vw,43px);line-height:1.12;letter-spacing:-.04em;margin:28px 0 9px}
+p{margin:8px 0 14px;max-width:840px;color:#3e5850}
+details{border-top:1px solid #b4c5b7;margin-top:25px;padding:18px 0;max-width:840px}
+summary{cursor:pointer;font-weight:620}
+code{color:#153e35;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><b>Locklane</b><nav><a href="./">Try the forks</a><a href="https://github.com/YangMakes/Locklane">Source &amp; evidence ↗</a></nav></header>
+<main>
+<video controls playsinline preload="metadata" poster="poster.png" width="1600" height="900" aria-label="Silent technical demonstration with all explanations on screen"><source src="locklane.mp4" type="video/mp4"><a href="locklane.mp4">Play the MP4</a></video>
+<h1>Which action gets orders moving again?</h1>
+<small>02:12 · Silent, with on-screen explanations · PostgreSQL 17.12 · Virtax</small>
+<p>This edited replay uses the terminal output, timestamps and SQL observations of one run. The graph comes from the same renderer as the interactive report. The cluster was cleaned up after recording.</p>
+<nav><a href="./#profile=convoy&amp;case=withdraw-follow-release-a">Inspect the successful fork</a><a href="locklane.mp4" download>Download MP4</a></nav>
+<details>
+<summary>Text walkthrough</summary>
+<p><strong>00:00–00:25</strong> A stock writer and a report leave transactions open. Virtax captures the machine, including the sessions. In the control fork two customers complete their operations on different products.</p>
+<p><strong>00:25–00:47</strong> A waiting <code>ALTER TABLE</code> blocks both customers. A waiting ordinary index build blocks only the reservation. A third branch queues both migrations. The tool reads PostgreSQL’s actual blocker PIDs and records its forecasts.</p>
+<p><strong>00:47–00:58</strong> Capture the blocked machine once. Copy its frozen boot disk and restore the memory point for every action set. Verify the same database, processes, transactions and lock requests before acting.</p>
+<p><strong>00:58–01:34</strong> Committing the writer alone leaves both customers blocked. Withdrawing the column change alone frees Browse. Doing both restores Browse and Reserve while keeping the report open. Three of the sixteen sets are inclusion-minimal ways to restore both requests.</p>
+<p><strong>01:34–01:52</strong> A separate branch tests a NOWAIT gate, handles the busy lock and defers the change. Draining each branch and retrying deferred work leaves one ledger entry per job and customer, correct stock and the intended schema.</p>
+<p><strong>01:52–02:12</strong> The offline command filters the measured forks by constraints. A standard-library verifier checks 270 events, 33 restores, 30 end states and the reported cleanup.</p>
+</details>
+</main>
+</body>
+</html>

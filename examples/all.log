@@ -1,0 +1,49 @@
+   0.01s   Run d8b8e91dfeee2c62   ·   open transactions 2   ·   stock reports 1
+  11.55s   Checkpoint before ready in 632 ms
+  16.31s   ALTER TABLE stock ADD COLUMN aisle text NOT NULL DEFAULT 'blue';
+  20.03s     NOWAIT returned 55P03. Both customer requests completed.
+  25.72s   Checkpoint column-blocked ready in 122 ms
+  25.72s   browse waits for change, reserve waits for change   ·   5 predictions recorded
+  28.20s     hold              served   none
+  34.31s     release-a         served   none
+  40.28s     release-b         served   none
+  48.94s     release-ab        served   browse, reserve
+  53.32s     withdraw          served   browse, reserve
+  56.62s   5/5 predictions matched   ·   minimal exits   release-ab / withdraw
+  56.82s   CREATE INDEX stock_qty ON stock (qty);
+  60.65s     NOWAIT returned 55P03. Both customer requests completed.
+  66.35s   Checkpoint index-blocked ready in 120 ms
+  66.35s   reserve waits for change   ·   5 predictions recorded
+  68.66s     hold              served   browse
+  75.78s     release-a         served   browse, reserve
+  79.71s     release-b         served   browse
+  86.75s     release-ab        served   browse, reserve
+  90.84s     withdraw          served   browse, reserve
+  94.16s   5/5 predictions matched   ·   minimal exits   release-a / withdraw
+  94.28s   CREATE INDEX stock_qty ON stock (qty); ALTER TABLE stock ADD COLUMN aisle text NOT NULL DEFAULT 'blue';
+  98.00s     NOWAIT returned 55P03. Both customer requests completed.
+ 104.31s   Checkpoint convoy-blocked ready in 124 ms
+ 104.31s   browse waits for follow, follow waits for change, reserve waits for change, reserve waits for follow   ·   16 predictions recorded
+ 106.88s     hold              served   none
+ 114.29s     release-a         served   none
+ 120.11s     release-b         served   none
+ 129.49s     release-ab        served   browse, reserve
+ 133.25s     withdraw          served   none
+ 140.55s     withdraw-release-a  served   none
+ 147.44s     withdraw-release-b  served   none
+ 156.25s     withdraw-release-ab  served   browse, reserve
+ 160.87s     withdraw-follow   served   browse
+ 169.44s     withdraw-follow-release-a  served   browse, reserve
+ 175.01s     withdraw-follow-release-b  served   browse
+ 183.60s     withdraw-follow-release-ab  served   browse, reserve
+ 189.38s     withdraw-both     served   browse, reserve
+ 196.72s     withdraw-both-release-a  served   browse, reserve
+ 204.00s     withdraw-both-release-b  served   browse, reserve
+ 211.31s     withdraw-both-release-ab  served   browse, reserve
+ 214.58s   16/16 predictions matched   ·   minimal exits   release-ab / withdraw-follow-release-a / withdraw-both
+ 215.60s   Cleaned up   no labelled machines, points or disks left
+Verified 270 events   ·   PostgreSQL 17.12
+4 points, 33 restored guests, 30 checked end states
+column    blocks browse, reserve. Minimal exits   release-ab / withdraw
+index     blocks reserve. Minimal exits   release-a / withdraw
+convoy    blocks browse, reserve. Minimal exits   release-ab / withdraw-follow-release-a / withdraw-both

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Locklane · PostgreSQL migration rehearsal</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to experiments</a>
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Locklane home"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#0d3c34"/><g stroke="#c4f293" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30H17Q21 30 21 26V16Q21 12 25 12H32"/><path d="M10 12H12Q15 12 15 15V21M27 21V27Q27 30 30 30H32"/></g></svg>Locklane</a>
+  <span class="strap">PostgreSQL on Virtax</span>
+  <div class="nav-end">
+   <a class="plain" href="https://github.com/YangMakes/Locklane" rel="noreferrer">Source ↗</a>
+   <button class="download" id="save"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M8 2V10M4.5 6.5L8 10L11.5 6.5M2 11.5V14H14V11.5"/></svg>Trace <span class="filetype">.jsonl</span></button>
+  </div>
+ </div>
+</nav>
+<main class="wrap" id="top">
+ <noscript>Enable JavaScript to replay the recorded states, or use the Locklane Python verifier on the JSONL file.</noscript>
+ <header>
+  <div>
+   <div class="eyebrow"><span class="dot"></span> Recorded experiment <span id="run"></span></div>
+   <h1>What gets the queue moving?</h1>
+   <p id="deck">Try a change, then inspect the fork that measured it.</p>
+  </div>
+  <div class="run-stats" id="stats"></div>
+ </header>
+ <section id="controls" aria-label="Experiment controls">
+  <div class="profile-bar">
+   <div id="profiles" class="segments" role="group" aria-label="Migration scenario"></div>
+   <span id="evidence" class="verified"></span>
+  </div>
+  <div class="desk">
+   <article class="board" aria-label="PostgreSQL session graph">
+    <div class="board-head">
+     <strong>Who waits for whom</strong>
+     <span id="source"></span>
+    </div>
+    <canvas id="map" width="1920" height="824" role="img" aria-describedby="edgeText">See the list of lock dependencies below.</canvas>
+    <p class="sr" id="edgeText"></p>
+    <div class="legend">
+     <span><i></i>Waits for a held lock</span>
+     <span><i class="queue"></i>Waits for an earlier request</span>
+    </div>
+    <div id="observation" class="observation" aria-live="polite" aria-atomic="true"></div>
+   </article>
+   <aside>
+    <div class="aside-head"><h2>Intervention</h2><button id="reset" class="plain">Reset</button></div>
+    <p class="helper" id="scope"></p>
+    <div id="actions" role="group" aria-label="Actions on this fork"></div>
+    <div class="split"></div>
+    <div class="eyebrow">Compare from before the DDL</div>
+    <div id="compare" class="compare">
+     <button data-case="control" aria-pressed="false">No change</button>
+     <button data-case="gate" aria-pressed="false">NOWAIT guard</button>
+    </div>
+    <div id="predict"></div>
+   </aside>
+  </div>
+  <div class="exits">
+   <div><h2>Minimal ways to restore service</h2><p>Remove any one action and both requests no longer complete together.</p></div>
+   <div id="minimal" role="group" aria-label="Inclusion-minimal ways to restore both requests"></div>
+  </div>
+ </section>
+ <section class="inspect">
+  <div class="section-head">
+   <div><div class="eyebrow">The selected fork</div><h2>Check the evidence</h2></div>
+   <span id="fork-id"></span>
+  </div>
+  <div class="proof">
+   <div id="lineage"></div>
+   <div id="ledger"></div>
+  </div>
+  <details id="snapshot">
+   <summary>Backend identities, waits and SQLSTATEs</summary>
+   <div class="inset">
+    <div id="phases" class="segments" role="group" aria-label="Inspection point"></div>
+    <p id="event-number"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Backend details"><table id="backends"></table></div>
+    <pre id="receipts"></pre>
+    <details class="raw"><summary>Raw PostgreSQL observation</summary><pre id="observation-json"></pre></details>
+   </div>
+  </details>
+  <details id="matrix">
+   <summary id="matrix-title">All measured outcomes</summary>
+   <div class="inset">
+    <p>Each row starts at the same blocked point. Selecting a row updates the graph above. “Done” means a success receipt existed before draining the remaining jobs.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="All interventions"><table id="trials"></table></div>
+   </div>
+  </details>
+  <details>
+   <summary>Migration SQL and the guard</summary>
+   <div class="inset">
+    <p id="sql-note"></p>
+    <pre id="ddl"></pre>
+    <p>In the guarded fork the lock probe returns 55P03. The client rolls back, serves both customers and waits for the old jobs to finish. It then retries in a single transaction.</p>
+    <pre id="guard"></pre>
+   </div>
+  </details>
+ </section>
+ <section id="method">
+  <div class="section-head"><div><div class="eyebrow">Reproduction</div><h2>Trace it back to one live database</h2></div></div>
+  <div class="method-box">
+   <p id="method-text"></p>
+   <div><p>Download the trace. From a Locklane checkout, run</p><pre id="cli"></pre></div>
+   <p>Verification checks consistency and coverage. It cannot authenticate a file’s origin. This replay uses synthetic stock and shows no production data. All actions here select recorded observations.</p>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span id="version"></span><a href="#top">Back to experiment ↑</a></footer>
+<script id="data" type="application/json">/* DATA */</script>
+<script>/* PLOT */</script>
+<script>/* VIEW */</script>
+</body>
+</html>

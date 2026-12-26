@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locklane"
+version = "0.3.0"
+description = "Replay a PostgreSQL lock queue on Virtax and measure which interventions restore traffic."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["virtax==0.1.21"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.15", "mypy>=1.17"]
+
+[project.scripts]
+locklane = "locklane.__main__:main"
+
+[tool.setuptools]
+packages = ["locklane"]
+
+[tool.setuptools.package-data]
+locklane = ["view/*.html", "view/*.css", "view/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+warn_unused_ignores = true
